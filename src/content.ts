@@ -61,13 +61,12 @@ export const projects:Project[]=[
 /**
  * Quanto mais caro o plano, mais serviços: cada um inclui tudo do anterior.
  * Preço em reais (`brl`, versão em português), dólares (`usd`, inglês) e euros (`eur`, italiano).
- * Dólar e euro não são conversão do real: são preços de lançamento, abaixo do que freelancers
- * cobram nos EUA e na Itália enquanto ainda não há clientes lá fora, com o plano maior abaixo de 1.500.
+ * Dólar e euro não são conversão do real, mas ficam sempre acima do valor em reais convertido.
  */
 export const planBase:{number:string;name:string;brl:number;usd:number;eur:number;featured?:boolean}[]=[
- {number:"01",name:"Start",brl:799,usd:550,eur:490},
- {number:"02",name:"Studio",brl:1300,usd:1050,eur:950,featured:true},
- {number:"03",name:"Signature",brl:2000,usd:1450,eur:1390},
+ {number:"01",name:"Start",brl:2500,usd:900,eur:850},
+ {number:"02",name:"Studio",brl:6000,usd:2000,eur:1900,featured:true},
+ {number:"03",name:"Signature",brl:9000,usd:3000,eur:2800},
 ];
 
 export const stack=["React","TypeScript","JavaScript","CSS","GitHub","Cloudflare"];
@@ -339,7 +338,7 @@ export const copy:Record<Lang,Copy>={
  },
 };
 
-/** Preço do plano na moeda e no formato do idioma: R$ 1.300 (pt), $1,400 (en), € 1.000 (it). */
+/** Preço do plano na moeda e no formato do idioma: R$ 6.000 (pt), $2,000 (en), € 1.900 (it). */
 export const formatPrice=(plan:{brl:number;usd:number;eur:number},lang:Lang)=>
  lang==="en"?"$"+plan.usd.toLocaleString("en-US"):lang==="it"?"€ "+plan.eur.toLocaleString("it-IT"):"R$ "+plan.brl.toLocaleString("pt-BR");
 
