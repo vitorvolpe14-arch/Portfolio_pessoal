@@ -19,7 +19,7 @@ const emphasis=(line:string)=>line.split(/\*(.+?)\*/).map((part,i)=>i%2?<em key=
 function Rich({text}:{text:string}):ReactNode{
  return text.split("\n").map((line,i)=><Fragment key={i}>{i>0&&<br/>}{emphasis(line)}</Fragment>);
 }
-const whatsappUrl=(t:Copy)=>`https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(t.contact.message)}`;
+const whatsappUrl=(t:Copy,message=t.contact.message)=>`https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(message)}`;
 
 function useReveal(){
  useEffect(()=>{
@@ -537,6 +537,11 @@ function Plans(){
      <button className={"btn "+(p.featured?"btn-light":"btn-outline")+" plan-button"} onClick={e=>{const card=e.currentTarget.closest<HTMLElement>(".plan-card");if(card)setSelected({index:i,card})}} aria-haspopup="dialog"><span className="btn-dash" aria-hidden="true"/>{t.plansSection.seeDetails}<ArrowRight className="btn-arrow"/></button>
     </article>
    </div>)}
+   {t.wedding&&<article className="wedding-card glass" data-reveal>
+    <div><h3>{t.wedding.title}</h3><p className="plan-intro">{t.wedding.text}</p></div>
+    <p className="plan-price">{t.wedding.price}</p>
+    <a className="btn btn-outline plan-button" href={whatsappUrl(t,t.wedding.message)} target="_blank" rel="noopener noreferrer"><span className="btn-dash" aria-hidden="true"/>{t.wedding.cta}<ArrowRight className="btn-arrow"/></a>
+   </article>}
   </div>
   <p className="plans-aside" aria-hidden="true" data-speed="-.12">{t.plansSection.aside[0]}<br/>{t.plansSection.aside[1]}<br/><span><i className="dot"/>{t.plansSection.aside[2]}</span></p>
   <PlanDialog selected={selected} onClose={()=>setSelected(null)}/>

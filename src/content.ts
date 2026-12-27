@@ -69,6 +69,11 @@ export const planBase:{number:string;name:string;brl:number;usd:number;eur:numbe
  {number:"03",name:"Signature",brl:9000,usd:3000,eur:2800},
 ];
 
+/** Serviço à parte dos planos, em uma faixa abaixo dos cartões. Só aparece nos idiomas que têm texto em `copy.<idioma>.wedding`. */
+export type Wedding={title:string;text:string;price:string;cta:string;
+ /** Mensagem que já vem escrita no WhatsApp. */
+ message:string};
+
 export const stack=["React","TypeScript","JavaScript","CSS","GitHub","Cloudflare"];
 
 export type Copy={
@@ -88,6 +93,8 @@ export type Copy={
  payment:{parts:string[];full:string};
  /** Na mesma ordem de `planBase`. */
  plans:PlanText[];
+ /** Site de casamento (por enquanto só em português, com preço em reais). */
+ wedding?:Wedding;
  about:{word:string;label:string;title:string;lede:string};
  steps:{title:string;text:string}[];
  contact:{label:string;title:string;lede:string;whatsappButton:string;emailButton:string;email:string;subject:string;copy:string;copied:string;
@@ -156,6 +163,10 @@ export const copy:Record<Lang,Copy>={
     extras:["Direção visual exclusiva","Motion design e interações avançadas","Estrutura preparada para evoluir","Hospedagem na Cloudflare, domínio e HTTPS sem mensalidade"],
    },
   ],
+  wedding:{
+   title:"Casamento completo",text:"Site de casamento com as informações da festa para os convidados.",price:"R$ 3.500",cta:"Quero este site",
+   message:"Olá, Vitor! Vim pelo seu portfólio e quero um site de casamento.",
+  },
   about:{
    word:"Design + Código",label:"Sobre",
    title:"Design que\nencontra *código.*",

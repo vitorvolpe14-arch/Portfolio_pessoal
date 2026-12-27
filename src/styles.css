@@ -311,6 +311,11 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .plan-button.btn-light{padding:0 6px 0 18px}
 .plans .btn-outline{border-color:rgba(255,255,255,.3);color:#fff}
 .plans .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.wedding-card{grid-column:1/-1;--g-bg:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02) 46%),rgba(12,12,12,.88);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px clamp(20px,2.4vw,36px);margin-top:clamp(8px,1vw,16px);padding:clamp(18px,1.6vw,24px);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.wedding-card h3{margin-top:0;font-family:var(--sans);font-size:clamp(14px,1.05vw,16px);font-weight:600;letter-spacing:.16em;line-height:1.3;text-transform:uppercase}
+.wedding-card .plan-intro{margin-top:6px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.6)}
+.wedding-card .plan-price{font-size:clamp(28px,2.3vw,35px);font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wedding-card .plan-button{width:auto;margin-top:0;gap:18px}
 .btn-dash{width:10px;height:1px;background:currentColor;opacity:.6}
 .plans-aside{align-self:start;margin-top:10px;font-size:9.5px;font-weight:500;letter-spacing:.21em;line-height:1.9;text-align:right;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .plans-aside span{display:inline-flex;align-items:center;gap:10px;color:#fff}
@@ -446,6 +451,8 @@ h1 em,h2 em{font-style:italic;font-weight:500}
  .plans-copy>div{display:block}
  .plans-copy .section-lede{margin-top:20px}
  .plan-grid{grid-template-columns:1fr;gap:32px}
+ .wedding-card{grid-template-columns:1fr;margin-top:0}
+ .wedding-card .plan-button{width:100%}
  .js .plan-card.is-featured.is-visible{--lift:0px}
  .about{grid-template-columns:1fr}
  .contact{--logo-h:min(44vh,380px);--logo-x:54%;--logo-y:calc(var(--logo-h)/2 + 110px);min-height:0;align-items:flex-end;padding:calc(var(--logo-h) + 180px) var(--gutter) 90px}
